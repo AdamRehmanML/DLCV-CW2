@@ -1,0 +1,121 @@
+\input{_constants}
+\arxiv % \review OR \arxiv OR \cameraready
+
+\pdfoutput=1
+\documentclass[11pt,twocolumn,letterpaper]{article}
+
+\input{_header}
+
+\usepackage{graphicx}	
+\usepackage{amsmath}	
+\usepackage{amssymb}	
+\usepackage{booktabs}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{epsfig}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{color, colortbl}
+\usepackage{stfloats}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xstring}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{listings}
+
+\begin{document}
+%% TITLE
+\title{\paperTitle}
+\author{\authorBlock}
+
+\maketitle
+
+\section*{LaTeX Template for ECS795P Critical Analysis}
+
+\subsection*{Getting Started}
+This template is designed for your critical analysis assignment. To use it:
+\begin{enumerate}
+    \item Edit the \texttt{\_constants.tex} file to set your paper title and author information
+    \item Write your content in this main file between the title and bibliography sections
+    \item Compile using pdfLaTeX with BibTeX (we recommend \textbf{Overleaf})
+\end{enumerate}
+
+\subsection*{Basic LaTeX Commands}
+\begin{itemize}
+    \item \textbf{Sections:} Use \verb|\section{Title}|, \verb|\subsection{Title}|, and \verb|\subsubsection{Title}|
+    \item \textbf{Formatting:} 
+        \begin{itemize}
+            \item \verb|\textbf{bold text}| for \textbf{bold text}
+            \item \verb|\textit{italic text}| for \textit{italic text}
+            \item \verb|\underline{underlined text}| for \underline{underlined text}
+        \end{itemize}
+    \item \textbf{Lists:}
+        \begin{itemize}
+            \item Bulleted lists use \verb|itemize| environment
+            \item Numbered lists use \verb|enumerate| environment
+        \end{itemize}
+    \item \textbf{Mathematics:} Use \verb|$...$| for inline math: $E=mc^2$
+    \item \textbf{Displayed equations:} \\
+    Use \verb|\begin{equation}...\end{equation}| for numbered equations
+        \begin{equation}
+        f(x) = \int_{-\infty}^{\infty} \hat{f}(\xi) e^{2\pi i \xi x} d\xi
+        \end{equation}
+\end{itemize}
+
+\subsection*{Citations and References}
+This template uses BibTeX for reference management. The bibliography file is \texttt{main.bib}.
+
+\textbf{How to cite:}
+\begin{itemize}
+    \item Use \verb|\cite{key}| for standard citations: \cite{ho2020denoising}
+    \item Use \verb|\citep{key}| for parenthetical citations: \citep{ho2020denoising}
+    \item Use \verb|\citet{key}| for textual citations: \citet{ho2020denoising}
+\end{itemize}
+
+\textbf{Adding new references:}
+\begin{enumerate}
+    \item Open \texttt{main.bib}
+    \item Add a new BibTeX entry following the existing format
+    \item Example format for a journal article:
+\begin{lstlisting}[breaklines=true, basicstyle=\ttfamily\small, frame=single]
+@article{key,
+  title     = {Paper Title},
+  author    = {Last Name, First Name and Second Author, Name},
+  journal   = {Journal Name},
+  volume    = {5},
+  number    = {3},
+  pages     = {1--10},
+  year      = {2023},
+  publisher = {Publisher Name}
+}
+\end{lstlisting}
+\end{enumerate}
+
+\textbf{Cross-references:} Use \verb|\label{type:name}| to label items and \verb|\ref{type:name}| or \verb|\cref{type:name}| to reference them.
+
+\subsection*{Compilation}
+Compile your document using:
+\begin{verbatim}
+pdflatex main
+bibtex main
+pdflatex main
+pdflatex main
+\end{verbatim}
+
+Or use the provided \texttt{latexmk} configuration:
+\begin{verbatim}
+latexmk -pdf main
+\end{verbatim}
+
+% Your critical analysis content starts here
+\section{Introduction}
+% Write your content here...
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{main}
+}
+
+\end{document}
